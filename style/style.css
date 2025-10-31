@@ -1,0 +1,396 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a3d7a 0%, #2a5ba0 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(to right, #1a3d7a, #2a5ba0);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.task-info {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.task-info h2 {
+    color: #1a3d7a;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.task-info p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.decryption-section {
+    padding: 25px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.decryption-section h2 {
+    color: #1a3d7a;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.method-selector {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.method-btn {
+    background-color: #e9ecef;
+    color: #495057;
+    border: 2px solid #ced4da;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.method-btn.active {
+    background-color: #1a3d7a;
+    color: white;
+    border-color: #1a3d7a;
+}
+
+.method-btn:hover:not(.active) {
+    background-color: #dae0e5;
+}
+
+.decryption-method {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.decryption-method h3 {
+    color: #1a3d7a;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.decryption-method p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.caesar-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auto-section, .manual-section {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.encrypted-display {
+    margin: 15px 0;
+}
+
+.cipher-text {
+    background-color: #1a3d7a;
+    color: white;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+    border: 2px dashed #ffd700;
+}
+
+.generate-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.generate-btn:hover {
+    background-color: #218838;
+}
+
+.shift-control, .morse-input, .answer-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+input[type="number"], input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 2px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    min-width: 200px;
+}
+
+input:focus {
+    border-color: #1a3d7a;
+    outline: none;
+}
+
+button {
+    background-color: #1a3d7a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+}
+
+button:hover {
+    background-color: #153061;
+}
+
+.result-area {
+    margin-top: 20px;
+}
+
+.result-area p {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.decrypted-text {
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    min-height: 60px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.morse-reference {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.morse-reference h4 {
+    color: #1a3d7a;
+    margin-bottom: 15px;
+}
+
+.morse-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.morse-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background-color: white;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+    font-size: 0.9rem;
+}
+
+.answer-section {
+    padding: 25px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.answer-section h2 {
+    color: #1a3d7a;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.answer-section p {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.result-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.correct {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.incorrect {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.code-section {
+    padding: 25px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+.code-section h2 {
+    color: #1a3d7a;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.code-section p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.code-display {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #495057;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 500px;
+    transition: all 0.5s ease;
+}
+
+.code-revealed {
+    background-color: #1a3d7a;
+    color: white;
+    box-shadow: 0 5px 15px rgba(26, 61, 122, 0.4);
+}
+
+footer {
+    background-color: #1a3d7a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .container {
+        border-radius: 10px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .method-selector {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .method-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .shift-control, .morse-input, .answer-input {
+        flex-direction: column;
+    }
+    
+    input[type="number"], input[type="text"] {
+        min-width: auto;
+    }
+    
+    .morse-table {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    
+    .caesar-controls {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    header {
+        padding: 20px 15px;
+    }
+    
+    .task-info, .decryption-section, .answer-section, .code-section {
+        padding: 20px 15px;
+    }
+    
+    .decryption-method {
+        padding: 15px;
+    }
+    
+    .cipher-text {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пароль партизана</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Пароль партизана</h1>
+        </header>
+        
+        <main>
+            <section class="task-info">
+                <h2>Завдання</h2>
+                <p>Розшифруйте вислів у цифрі (Цезар/Морзе):</p>
+            </section>
+            
+            <section class="decryption-section">
+                <h2>Інструменти розшифровки</h2>
+                
+                <div class="method-selector">
+                    <button class="method-btn active" data-method="caesar">Шифр Цезаря</button>
+                    <button class="method-btn" data-method="morse">Азбука Морзе</button>
+                </div>
+                
+                <div class="decryption-method" id="caesar-method">
+                    <h3>Шифр Цезаря</h3>
+                    <div class="caesar-controls">
+                        <div class="auto-section">
+                            <p>Автоматично згенерований шифр:</p>
+                            <div class="encrypted-display">
+                                <strong>Зашифрований текст:</strong>
+                                <div class="cipher-text" id="random-cipher"></div>
+                            </div>
+                            <button id="generate-new" class="generate-btn">Згенерувати новий шифр</button>
+                        </div>
+                        
+                        <div class="manual-section">
+                            <p>Або введіть зсув вручну (від 1 до 33):</p>
+                            <div class="shift-control">
+                                <input type="number" id="caesar-shift" min="1" max="33" placeholder="Введіть зсув">
+                                <button id="apply-shift">Застосувати зсув</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-area">
+                        <p>Результат розшифрування:</p>
+                        <div class="decrypted-text" id="caesar-result"></div>
+                    </div>
+                </div>
+                
+                <div class="decryption-method hidden" id="morse-method">
+                    <h3>Азбука Морзе</h3>
+                    <p>Введіть Morse-код (використовуйте крапки і тире, розділяючи літери пробілами):</p>
+                    <div class="morse-input">
+                        <input type="text" id="morse-code" placeholder="Введіть Morse-код тут">
+                        <button id="decode-morse">Розшифрувати</button>
+                    </div>
+                    <div class="result-area">
+                        <p>Результат:</p>
+                        <div class="decrypted-text" id="morse-result"></div>
+                    </div>
+                    <div class="morse-reference">
+                        <h4>Довідник азбуки Морзе:</h4>
+                        <div class="morse-table" id="morse-table"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="answer-section">
+                <h2>Відповідь</h2>
+                <p>Введіть розшифровану фразу:</p>
+                <div class="answer-input">
+                    <input type="text" id="decoded-phrase" placeholder="Введіть розшифровану фразу тут">
+                    <button id="check-answer">Перевірити</button>
+                </div>
+                <div class="result-message" id="answer-result"></div>
+            </section>
+            
+            <section class="code-section">
+                <h2>Отримайте код-слово</h2>
+                <p>Після правильного розшифрування з'явиться код-слово:</p>
+                <div class="code-display" id="codeDisplay">
+                    <p>Код-слово буде тут</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Пароль партизана</p>
+        </footer>
+    </div>
+
+    <script src="sscript/main.js"></script>
+</body>
+</html>
